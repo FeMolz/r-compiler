@@ -4,6 +4,7 @@ from .lexer import RLexer
 
 
 class RParser(Parser):
+    debugfile = 'parser.out'
     tokens = RLexer.tokens
 
     @_('statement_list')
@@ -30,6 +31,10 @@ class RParser(Parser):
     @_('PRINT LPAREN expression RPAREN')
     def statement(self, p):
         return {'type': 'PrintStatement', 'expression': p.expression}
+
+    @_('CAT LPAREN expression RPAREN')
+    def statement(self, p):
+        return {'type': 'CatStatement', 'expression': p.expression}
 
     @_('IF LPAREN expression OPERATOR expression RPAREN block')
     def statement(self, p):

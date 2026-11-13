@@ -1,35 +1,30 @@
-import json
-
 from core.lexer import RLexer
 from core.parser import RParser
+from core.interpreter import execute
+from examples.programa import example as programa
+from examples.atribuicao import example as atribuicao
+from examples.cat import example as cat
+from examples.comparacoes import example as comparacoes
+from examples.invalido import example as invalido
 
-r_code = """
-  x <- 10
-  print("Testando modulos")
+examples = [programa, atribuicao, cat, comparacoes, invalido]
 
-  for (i in 1:5) {
-    if (i > 2) {
-      print(i)
-    }
-  }
-"""
+
+def run(example):
+    print(f"=== {example['name']} ===")
+    try:
+        tokens = list(RLexer().tokenize(example['source']))
+        ast = RParser().parse(iter(tokens))
+        execute(ast)
+    except (TypeError, SyntaxError, ValueError, RuntimeError) as error:
+        print(f'Erro: {error}')
 
 
 def main():
-    try:
-        sly_tokens = list(RLexer().tokenize(r_code))
-        tokens = [
-            {'type': token.type, 'value': token.value}
-            for token in sly_tokens
-        ]
-        print('=== TOKENS GERADOS ===')
-        print(json.dumps(tokens, indent=2, ensure_ascii=False))
-
-        ast = RParser().parse(iter(sly_tokens))
-        print('\n=== AST ===')
-        print(json.dumps(ast, indent=2, ensure_ascii=False))
-    except (TypeError, SyntaxError) as error:
-        print(f'\nErro: {error}')
+    for index, example in enumerate(examples):
+        if index:
+            print()
+        run(example)
 
 
 if __name__ == '__main__':

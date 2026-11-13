@@ -71,7 +71,7 @@ export function lexer(input) {
                 current++;
             }
 
-            if (['if', 'for', 'in', 'print'].includes(value)) {
+            if (['if', 'for', 'in', 'print', 'cat'].includes(value)) {
                 tokens.push({ type: 'KEYWORD', value });
             } else {
                 tokens.push({ type: 'IDENTIFIER', value });

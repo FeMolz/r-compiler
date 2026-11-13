@@ -5,7 +5,7 @@ class RLexer(Lexer):
     tokens = {
         IDENTIFIER, NUMBER, STRING,
         ASSIGN, OPERATOR, RANGE,
-        IF, FOR, IN, PRINT,
+        IF, FOR, IN, PRINT, CAT,
         LPAREN, RPAREN, LBRACE, RBRACE,
     }
 
@@ -35,6 +35,7 @@ class RLexer(Lexer):
     IDENTIFIER['for'] = FOR
     IDENTIFIER['in'] = IN
     IDENTIFIER['print'] = PRINT
+    IDENTIFIER['cat'] = CAT
 
     @_(r'\n+')
     def ignore_newline(self, t):

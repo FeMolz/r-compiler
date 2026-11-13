@@ -38,6 +38,7 @@ export class Parser {
 
         if (token.type === 'KEYWORD') {
             if (token.value === 'print') return this.parsePrint();
+            if (token.value === 'cat') return this.parseCat();
             if (token.value === 'if') return this.parseIf();
             if (token.value === 'for') return this.parseFor();
         }
@@ -64,6 +65,14 @@ export class Parser {
         const expression = this.parseExpression();
         this.consume('PUNCTUATION', ')');
         return { type: 'PrintStatement', expression };
+    }
+
+    parseCat() {
+        this.consume('KEYWORD', 'cat');
+        this.consume('PUNCTUATION', '(');
+        const expression = this.parseExpression();
+        this.consume('PUNCTUATION', ')');
+        return { type: 'CatStatement', expression };
     }
 
     parseAssignment() {
